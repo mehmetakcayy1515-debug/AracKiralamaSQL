@@ -20,9 +20,9 @@ SQL Server üzerinde `AracKiralama14DB` veritabanı ile çalışan araç kiralam
 - **Durum Logları**: Araç durum değişiklik kayıtları
 - Yeni kiralama kaydı ekleme ve kiralama işlemleri
 
-## Ekran Görüntüsü
+## Arayüz Tasarımı
 
-![Araç Kiralama Yönetim Sistemi arayüzü](docs/ekran-goruntusu.png)
+![Araç Kiralama Yönetim Sistemi arayüz tasarımı](docs/arayuz-tasarimi.png)
 
 ## Gereksinimler
 
