@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<!--
+  Araç Kiralama Yönetim Sistemi - Arayüz Tasarımı (HTML/CSS kaynak kodu)
+  Bu dosya docs/arayuz-tasarimi.png görselinin kaynağıdır.
+  Tarayıcıda açıldığında 1920x1080 sunum düzenini gösterir.
+  PNG çıktısı için Chrome headless ile ekran görüntüsü alınabilir (2x ölçek, 1920x1080 pencere).
+-->
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; }
+  body {
+    font-family: "Segoe UI", "Segoe UI Variable", Arial, sans-serif;
+    background:
+      radial-gradient(900px 520px at 88% -10%, rgba(59,130,246,.28), transparent 60%),
+      radial-gradient(760px 520px at -5% 110%, rgba(20,184,166,.22), transparent 60%),
+      linear-gradient(140deg, #0b1220 0%, #101a2e 48%, #17233a 100%);
+    color: #fff;
+    position: relative;
+  }
+  /* dekoratif ince çizgiler */
+  .bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 78%);
+  }
+  .glow-a { position:absolute; width:520px; height:520px; border-radius:50%; background:radial-gradient(circle, rgba(217,70,239,.20), transparent 65%); top:-180px; left:420px; filter: blur(10px); }
+  .glow-b { position:absolute; width:460px; height:460px; border-radius:50%; background:radial-gradient(circle, rgba(59,130,246,.22), transparent 65%); bottom:-170px; right:120px; filter: blur(10px); }
+
+  .slide { position: relative; width: 1920px; height: 1080px; padding: 34px 80px 0; display: flex; flex-direction: column; }
+
+  header { display: flex; align-items: flex-start; justify-content: space-between; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 7px 14px; border-radius: 999px;
+    background: rgba(20,184,166,.12);
+    border: 1px solid rgba(45,212,191,.35);
+    color: #5eead4; font-size: 13.5px; font-weight: 700; letter-spacing: 2.2px;
+    text-transform: uppercase;
+  }
+  .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #2dd4bf; box-shadow: 0 0 12px #2dd4bf; }
+  h1 { margin-top: 12px; font-size: 43px; line-height: 1.08; font-weight: 700; letter-spacing: -.4px; }
+  h1 span { background: linear-gradient(90deg,#60a5fa,#2dd4bf); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .subtitle { margin-top: 7px; font-size: 18px; color: #9fb0c9; font-weight: 400; }
+  .subtitle b { color: #dbe6f5; font-weight: 600; }
+
+  .mark {
+    width: 74px; height: 74px; border-radius: 20px;
+    background: linear-gradient(145deg, #1d4ed8, #0ea5e9 55%, #14b8a6);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 14px 34px rgba(14,165,233,.35), inset 0 1px 0 rgba(255,255,255,.35);
+    margin-top: 6px;
+  }
+
+  /* Uygulama penceresi */
+  .window {
+    margin: 20px auto 0;
+    width: 1360px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #f5f7fa;
+    box-shadow: 0 34px 90px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.10), 0 0 0 8px rgba(255,255,255,.035);
+  }
+  .titlebar {
+    height: 40px; background: #0f172a;
+    display: flex; align-items: center; position: relative;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+  }
+  .dots { display: flex; gap: 8px; margin-left: 16px; }
+  .dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .dots i:nth-child(1) { background: #f87171; }
+  .dots i:nth-child(2) { background: #fbbf24; }
+  .dots i:nth-child(3) { background: #34d399; }
+  .titlebar .title {
+    position: absolute; left: 0; right: 0; text-align: center;
+    font-size: 13.5px; color: #cbd5e1; font-weight: 500; letter-spacing: .2px;
+  }
+
+  .screen { width: 1360px; height: 765px; overflow: hidden; position: relative; background: #f5f7fa; }
+  .app {
+    width: 1280px; height: 720px;
+    transform: scale(1.0625); transform-origin: top left;
+    background: #f5f7fa;
+    display: flex; flex-direction: column;
+    font-family: "Segoe UI", Arial, sans-serif;
+    position: relative;
+  }
+
+  /* Üst araç çubuğu */
+  .topbar {
+    height: 52px; flex: 0 0 52px;
+    background: #1e293b;
+    padding: 10px 10px 6px;
+    display: flex; align-items: flex-start; gap: 6px;
+    overflow: hidden;
+  }
+  .btn {
+    height: 31px; padding: 0 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 3px;
+    color: #fff; font-size: 11.67px; font-weight: 700;
+    white-space: nowrap; flex: 0 0 auto;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.16);
+  }
+  .b-blue   { background: #3b82f6; }
+  .b-teal   { background: #14b8a6; }
+  .b-indigo { background: #6366f1; }
+  .b-fuchsia{ background: #d946ef; }
+  .b-amber  { background: #f59e0b; }
+  .b-slate  { background: #475569; }
+
+  /* Veri tablosu */
+  .grid-wrap { flex: 1 1 auto; background: #fff; position: relative; }
+  table { width: 1280px; border-collapse: collapse; table-layout: fixed; }
+  col.c1 { width: 80px; }  col.c2 { width: 147px; } col.c3 { width: 148px; }
+  col.c4 { width: 163px; } col.c5 { width: 136px; } col.c6 { width: 117px; }
+  col.c7 { width: 127px; } col.c8 { width: 142px; } col.c9 { width: 220px; }
+  thead th {
+    height: 36px; background: #f1f5f9; color: #0f172a;
+    font-size: 12.67px; font-weight: 700; text-align: left;
+    padding: 0 6px 0 7px; white-space: nowrap;
+    border-bottom: 1px solid #d9e0ea;
+    border-right: 1px solid #dde3ec;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  thead th:last-child { border-right: none; }
+  tbody td {
+    height: 32px; padding: 0 6px 0 7px;
+    font-size: 12px; color: #0b1220; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis;
+    border-bottom: 1px solid #e8edf3;
+    border-right: 1px solid #eef2f7;
+    background: #fff;
+  }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+  tbody tr.selected td { background: #0a6fc2; color: #fff; border-right-color: #2a7fc7; border-bottom-color: #0a6fc2; }
+  td.num, th.num { text-align: right; }
+  td.ctr, th.ctr { text-align: center; }
+
+  /* Alt işlem çubuğu */
+  .bottombar {
+    height: 58px; flex: 0 0 58px;
+    background: #fff;
+    padding: 13px 13px 8px 12px;
+    display: flex; align-items: flex-start; gap: 6px;
+    border-top: 1px solid #e6ebf2;
+    white-space: nowrap;
+  }
+  .bottombar label { font-size: 12px; color: #0b1220; line-height: 23px; margin-left: 4px; }
+  .bottombar label.gap { margin-left: 10px; }
+  .txt {
+    width: 45px; height: 23px; border: 1px solid #b9c4d3; border-radius: 2px;
+    background: #fff; font-size: 12px; color: #0b1220;
+    display: inline-flex; align-items: center; padding-left: 4px; margin-top: 0;
+  }
+  .dt {
+    height: 27px; width: 104px; border: 1px solid #b9c4d3; border-radius: 2px;
+    background: #fff; font-size: 12px; color: #0b1220;
+    display: inline-flex; align-items: center; justify-content: space-between;
+    padding: 0 6px 0 7px; margin-top: -2px;
+  }
+  .dt svg { flex: 0 0 auto; }
+  .btn-green {
+    margin-left: 14px; height: 31px; padding: 0 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 3px; background: #10b981; color: #fff;
+    font-size: 11.67px; font-weight: 700; white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+  }
+
+  /* Durum çubuğu */
+  .statusbar {
+    height: 22px; flex: 0 0 22px; background: #e2e8f0;
+    display: flex; align-items: center; padding: 0 6px;
+    font-size: 12px; color: #0b1220;
+  }
+
+  footer {
+    margin-top: auto; padding: 0 4px 22px;
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    color: #93a5bf; font-size: 15px; letter-spacing: .2px;
+  }
+  footer .sep { color: #3b82f6; font-weight: 700; }
+  footer b { color: #c7d5e8; font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="glow-a"></div>
+  <div class="glow-b"></div>
+
+  <div class="slide">
+    <header>
+      <div>
+        <div class="badge"><span class="dot"></span> SQL Server &nbsp;•&nbsp; C# WinForms</div>
+        <h1>Araç Kiralama <span>Yönetim Sistemi</span></h1>
+        <div class="subtitle"><b>Arayüz Tasarımı</b> &nbsp;—&nbsp; AracKiralama14DB veritabanı üzerinde çalışan masaüstü uygulaması</div>
+      </div>
+      <div class="mark">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 11l1.5-4.2A2 2 0 0 1 8.4 5.5h7.2a2 2 0 0 1 1.9 1.3L19 11"/>
+          <path d="M3 11h18a1 1 0 0 1 1 1v4.5a1 1 0 0 1-1 1h-1.2"/>
+          <path d="M4.2 17.5H3a1 1 0 0 1-1-1V12a1 1 0 0 1 1-1"/>
+          <circle cx="7.2" cy="17.3" r="1.9"/>
+          <circle cx="16.8" cy="17.3" r="1.9"/>
+          <path d="M9.1 17.5h5.8"/>
+        </svg>
+      </div>
+    </header>
+
+    <div class="window">
+      <div class="titlebar">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="title">Araç Kiralama Yönetim Sistemi (AracKiralama14DB)</div>
+      </div>
+      <div class="screen">
+        <div class="app">
+          <div class="topbar">
+            <div class="btn b-blue">Tüm Araçlar</div>
+            <div class="btn b-teal">Ekonomik</div>
+            <div class="btn b-indigo">Orta Segment</div>
+            <div class="btn b-fuchsia">Lüks Segment</div>
+            <div class="btn b-amber">Fiyat Özeti</div>
+            <div class="btn b-blue">Aktif Kiralamalar</div>
+            <div class="btn b-blue">Şube Özeti</div>
+            <div class="btn b-blue">Performans</div>
+            <div class="btn b-slate">Durum Logları</div>
+          </div>
+
+          <div class="grid-wrap">
+            <table>
+              <colgroup>
+                <col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5">
+                <col class="c6"><col class="c7"><col class="c8"><col class="c9">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th class="ctr">AracID</th>
+                  <th>Plaka</th>
+                  <th>MarkaAdi</th>
+                  <th>ModelAdi</th>
+                  <th>VitesTipi</th>
+                  <th>YakitTipi</th>
+                  <th class="ctr">ModelYili</th>
+                  <th class="num">GunlukUcret</th>
+                  <th>Durum</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="selected"><td class="ctr">13</td><td>07PRS911</td><td>Porsche</td><td>Porsche Macan</td><td>Otomatik</td><td>Benzin</td><td class="ctr">2024</td><td class="num">9.500,00</td><td>Bakımda</td></tr>
+                <tr><td class="ctr">12</td><td>35VLV900</td><td>Volvo</td><td>Volvo XC90</td><td>Otomatik</td><td>Hibrit</td><td class="ctr">2024</td><td class="num">7.200,00</td><td>Bakımda</td></tr>
+                <tr><td class="ctr">9</td><td>34VIP901</td><td>Mercedes-Benz</td><td>Mercedes-Benz E200</td><td>Otomatik</td><td>Hibrit</td><td class="ctr">2024</td><td class="num">6.500,00</td><td>Bakımda</td></tr>
+                <tr><td class="ctr">10</td><td>34BMW520</td><td>BMW</td><td>BMW 520i</td><td>Otomatik</td><td>Benzin</td><td class="ctr">2024</td><td class="num">6.200,00</td><td>Bakımda</td></tr>
+                <tr><td class="ctr">11</td><td>06AUD604</td><td>Audi</td><td>Audi A6</td><td>Otomatik</td><td>Dizel</td><td class="ctr">2023</td><td class="num">5.800,00</td><td>Bakımda</td></tr>
+                <tr><td class="ctr">15</td><td>06PGT508</td><td>Peugeot</td><td>Peugeot 3008</td><td>Otomatik</td><td>Hibrit</td><td class="ctr">2023</td><td class="num">4.250,00</td><td>Bakımda</td></tr>
+                <tr><td class="ctr">16</td><td>35NQN615</td><td>Nissan</td><td>Nissan Qashqai</td><td>Otomatik</td><td>Hibrit</td><td class="ctr">2023</td><td class="num">3.950,00</td><td>Bakımda</td></tr>
+                <tr><td class="ctr">18</td><td>07MZD926</td><td>Mazda</td><td>Mazda CX-30</td><td>Otomatik</td><td>Benzin</td><td class="ctr">2022</td><td class="num">3.750,00</td><td>Bakımda</td></tr>
+                <tr><td class="ctr">14</td><td>34SKD742</td><td>Skoda</td><td>Skoda Octavia</td><td>Otomatik</td><td>Dizel</td><td class="ctr">2023</td><td class="num">3.450,00</td><td>Bakımda</td></tr>
+                <tr><td class="ctr">17</td><td>16HND384</td><td>Honda</td><td>Honda Civic</td><td>Otomatik</td><td>Benzin</td><td class="ctr">2022</td><td class="num">3.300,00</td><td>Bakımda</td></tr>
+                <tr><td class="ctr">7</td><td>35EGE281</td><td>Hyundai</td><td>Hyundai i20</td><td>Manuel</td><td>Benzin</td><td class="ctr">2024</td><td class="num">2.100,00</td><td>Bakımda</td></tr>
+                <tr><td class="ctr">6</td><td>06BDR534</td><td>Volkswagen</td><td>Volkswagen Golf</td><td>Otomatik</td><td>Dizel</td><td class="ctr">2022</td><td class="num">1.850,00</td><td>Bakımda</td></tr>
+                <tr><td class="ctr">5</td><td>34MTR792</td><td>Renault</td><td>Renault Clio</td><td>Manuel</td><td>Benzin</td><td class="ctr">2024</td><td class="num">1.600,00</td><td>Bakımda</td></tr>
+                <tr><td class="ctr">1</td><td>15 AB 123</td><td>Toyota</td><td>Corolla</td><td>Otomatik</td><td>Benzin</td><td class="ctr">2024</td><td class="num">1.500,00</td><td>Bakımda</td></tr>
+                <tr><td class="ctr">4</td><td>34KRL418</td><td>Toyota</td><td>Toyota Corolla</td><td>Otomatik</td><td>Hibrit</td><td class="ctr">2023</td><td class="num">1.350,00</td><td>Bakımda</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="bottombar">
+            <label>Müşteri:</label><div class="txt">1</div>
+            <label class="gap">Araç:</label><div class="txt">1</div>
+            <label class="gap">Personel:</label><div class="txt">1</div>
+            <label class="gap">Şube:</label><div class="txt">1</div>
+            <label class="gap">Başlangıç:</label>
+            <div class="dt"><span>20.12.2026</span><svg width="11" height="11" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="#334155" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <label class="gap">Bitiş:</label>
+            <div class="dt"><span>22.12.2026</span><svg width="11" height="11" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="#334155" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="btn-green">Kiralama Oluştur</div>
+          </div>
+
+          <div class="statusbar">AracKiralama14DB | Tüm Araçlar | Toplam 15 kayıt</div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <span><b>Segment filtreleri</b></span><span class="sep">•</span>
+      <span><b>SQL Görünümleri</b></span><span class="sep">•</span>
+      <span><b>Saklı Yordam ile Kiralama</b></span><span class="sep">•</span>
+      <span><b>Durum Logları</b></span>
+    </footer>
+  </div>
+</body>
+</html>

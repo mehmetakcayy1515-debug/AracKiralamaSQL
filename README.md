@@ -17,6 +17,8 @@ Arayüz; araçları marka, model, yakıt, vites ve günlük ücret bilgileriyle 
   <img src="docs/arayuz-tasarimi.png" alt="Araç Kiralama Yönetim Sistemi arayüz tasarımı" width="100%">
 </p>
 
+> Tasarım görselinin kaynak kodu: [`docs/arayuz-tasarimi.html`](docs/arayuz-tasarimi.html) (HTML/CSS). Tarayıcıda açıldığında aynı tasarımı gösterir; 4K PNG çıktısı almak için Chrome headless ile de oluşturulabilir.
+
 ---
 
 ## 📑 İçindekiler
@@ -81,6 +83,7 @@ Sql ödevi/
 ├── .gitignore
 ├── README.md
 ├── docs/
+│   ├── arayuz-tasarimi.html             # Tasarım görselinin HTML/CSS kaynak kodu
 │   └── arayuz-tasarimi.png              # Arayüz tasarım görseli
 └── AraçKiralamaSQL/
     ├── SQLQuery1 ödev.sql               # Araç listeleme SQL sorgusu
